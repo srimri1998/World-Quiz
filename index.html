@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Quiz Gaming - Test Your Knowledge, Win Big!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+      min-height: 100vh;
+      background-attachment: fixed;
+      transition: background 0.5s, color 0.5s;
+    }
+    body.light {
+      background: #f2f2f2;
+      color: #333;
+    }
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    body.light .glass-effect {
+      background: rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-white">
+
+  <!-- Navigation -->
+  <nav class="glass-effect fixed w-full top-0 z-50">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+          <i class="fas fa-brain text-2xl"></i>
+        </div>
+        <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+          World Quiz Gaming
+        </h1>
+      </div>
+      <div class="hidden md:flex space-x-6">
+        <a href="#home" class="hover:text-yellow-300">Home</a>
+        <a href="#leaderboard" class="hover:text-yellow-300">Leaderboard</a>
+        <a href="#prizes" class="hover:text-yellow-300">Prizes</a>
+        <a href="#faq" class="hover:text-yellow-300">FAQ</a>
+      </div>
+      <div class="flex items-center space-x-4">
+        <button id="themeToggle" class="px-4 py-2 rounded-full bg-gradient-to-r from-gray-700 to-gray-900">
+          🌙
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="pt-32 pb-20 px-6 text-center">
+    <h2 class="text-5xl font-bold mb-6">Test Your Knowledge. Win Real Money.</h2>
+    <p class="text-xl text-gray-200">Play daily quizzes, answer 5 questions, and win cash prizes!</p>
+  </section>
+
+  <!-- Leaderboard Section -->
+  <section id="leaderboard" class="py-20 px-6">
+    <div class="container mx-auto">
+      <h2 class="text-4xl font-bold text-center mb-12">🏆 Today's Top Players</h2>
+      <div class="glass-effect p-8 rounded-3xl max-w-3xl mx-auto">
+        <table class="w-full text-left">
+          <thead>
+            <tr class="text-yellow-300">
+              <th class="py-3">Rank</th>
+              <th class="py-3">Player</th>
+              <th class="py-3">Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="py-2">1</td><td class="py-2">Rahul Sharma</td><td class="py-2">5000 pts</td></tr>
+            <tr><td class="py-2">2</td><td class="py-2">Anita Verma</td><td class="py-2">4800 pts</td></tr>
+            <tr><td class="py-2">3</td><td class="py-2">Aman Khan</td><td class="py-2">4700 pts</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prizes Section -->
+  <section id="prizes" class="py-20 px-6 text-center">
+    <h2 class="text-4xl font-bold mb-12">💰 Daily Prizes</h2>
+    <p class="text-xl">Rank 1–19 → Rs 5000 | Rank 20–1000 → Rs 1000</p>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="py-20 px-6">
+    <div class="container mx-auto max-w-3xl">
+      <h2 class="text-4xl font-bold text-center mb-12">❓ Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <div class="glass-effect p-4 rounded-xl">
+          <h3 class="font-semibold">Q1. Entry fee कितना है?</h3>
+          <p class="text-gray-300">👉 Rs 19 per quiz</p>
+        </div>
+        <div class="glass-effect p-4 rounded-xl">
+          <h3 class="font-semibold">Q2. Prize कैसे मिलेगा?</h3>
+          <p class="text-gray-300">👉 Winners को सीधा UPI से पैसे मिलेंगे</p>
+        </div>
+        <div class="glass-effect p-4 rounded-xl">
+          <h3 class="font-semibold">Q3. रोज़ खेल सकते हैं?</h3>
+          <p class="text-gray-300">👉 हाँ, daily quiz available है</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="glass-effect mt-20 py-8 text-center">
+    <p class="text-gray-300">© 2024 World Quiz Gaming. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Dark/Light Mode Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      themeToggle.textContent = document.body.classList.contains('light') ? "☀️" : "🌙";
+    });
+  </script>
+</body>
+</html>
